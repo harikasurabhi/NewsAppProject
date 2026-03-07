@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_alignParentStart="true"
+    android:layout_alignParentEnd="true"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/top_headlines"
+        android:text="@string/top_headLines"
+        android:padding="20dp"
+        android:background="@color/teal_200"
+        android:layout_marginTop="100dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        />
+
+    <TextView
+        android:id="@+id/news_source"
+        android:text="@string/news_sources"
+        android:padding="20dp"
+        android:background="@color/teal_200"
+        android:layout_marginTop="20dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        />
+
+    <TextView
+        android:id="@+id/countries"
+        android:text="@string/countries"
+        android:padding="20dp"
+        android:layout_marginTop="20dp"
+        android:background="@color/teal_200"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        />
+    <TextView
+        android:id="@+id/languages"
+        android:text="@string/languages"
+        android:padding="20dp"
+        android:background="@color/teal_200"
+        android:layout_marginTop="20dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        />
+    <TextView
+        android:id="@+id/search"
+        android:text="@string/search"
+        android:padding="20dp"
+        android:background="@color/teal_200"
+        android:layout_marginTop="20dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        />
+</LinearLayout>

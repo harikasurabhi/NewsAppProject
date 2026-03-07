@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">NewsApp</string>
+    <string name= "top_headLines">Top HeadLines</string>
+    <string name= "news_sources">News Sources</string>
+    <string name= "countries">Countries</string>
+    <string name= "languages">Languages</string>
+    <string name= "search">Search</string>
+
 </resources>

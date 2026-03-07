@@ -11,37 +11,42 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.harikasurabhi.newsapp.databinding.ActivityMainBinding
+import com.harikasurabhi.newsapp.di.component.ActivityComponent
+import com.harikasurabhi.newsapp.di.component.ApplicationComponent
+import com.harikasurabhi.newsapp.di.component.DaggerActivityComponent
+import com.harikasurabhi.newsapp.di.module.ActivityModule
 import com.harikasurabhi.newsapp.ui.theme.NewsAppTheme
+import javax.inject.Inject
 
 class MainActivity : ComponentActivity() {
+    @Inject
+    lateinit var mainViewModel: MainViewModel
+    lateinit var binding: ActivityMainBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        injectDependencies()
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            NewsAppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
-        }
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        setUpObserver()
+        setUpView()
+    }
+
+    fun setUpObserver(){
+
+    }
+
+    fun setUpView(){
+
+    }
+
+    fun injectDependencies(){
+        DaggerActivityComponent.builder()
+            .applicationComponent((application as NewsApplication).applicationComponent)
+            .activityModule(ActivityModule(this))
+            .build()
+            .inject(this)
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    NewsAppTheme {
-        Greeting("Android")
-    }
-}

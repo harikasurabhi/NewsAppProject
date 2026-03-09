@@ -1,6 +1,6 @@
 package com.harikasurabhi.newsapp.data.model
 
-data class TopHeadLines(
+data class TopHeadLinesResponse(
     val status: String,
     val totalResults: Int,
     val articles: List<Articles>

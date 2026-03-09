@@ -11,5 +11,4 @@ interface ActivityComponent {
 
     fun inject(mainActivity: MainActivity)
 
-
 }

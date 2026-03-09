@@ -12,12 +12,6 @@ class NewsApplication : Application() {
 
     lateinit var applicationComponent: ApplicationComponent
 
-    @Inject
-    lateinit var httpClient: HttpClient
-
-    @Inject
-    lateinit var networkService: NetworkService
-
     override fun onCreate() {
         super.onCreate()
         injectDependencies()

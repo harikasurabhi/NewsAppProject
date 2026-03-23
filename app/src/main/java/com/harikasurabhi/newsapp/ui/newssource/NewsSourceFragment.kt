@@ -1,6 +1,5 @@
 package com.harikasurabhi.newsapp.ui.newssource
 
-import android.content.Context
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -9,7 +8,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.harikasurabhi.newsapp.NewsApplication
 import com.harikasurabhi.newsapp.R
 import com.harikasurabhi.newsapp.data.model.Source

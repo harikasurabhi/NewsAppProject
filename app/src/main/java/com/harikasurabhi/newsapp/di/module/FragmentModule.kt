@@ -13,6 +13,8 @@ import com.harikasurabhi.newsapp.ui.newssource.NewsSourceAdapter
 import com.harikasurabhi.newsapp.ui.newssource.NewsSourceViewModel
 import com.harikasurabhi.newsapp.ui.topheadline.TopHeadLineAdapter
 import com.harikasurabhi.newsapp.ui.topheadline.TopHeadLineViewModel
+import com.harikasurabhi.newsapp.utils.DefaultNetworkHelper
+import com.harikasurabhi.newsapp.utils.NetworkHelper
 import dagger.Module
 import dagger.Provides
 
@@ -21,12 +23,20 @@ class FragmentModule(private val fragment: Fragment) {
 
     @FragmentScope
     @Provides
-    fun providesTopHeadLineViewModel(topHeadLineRepository: TopHeadLineRepository): TopHeadLineViewModel {
+    fun providesTopHeadLineViewModel(
+        topHeadLineRepository: TopHeadLineRepository,
+        networkHelper: NetworkHelper
+    ): TopHeadLineViewModel {
         return ViewModelProvider(
             fragment,
             ViewModelProviderFactory(
                 kClass = TopHeadLineViewModel::class,
-                { TopHeadLineViewModel(topHeadLineRepository) }
+                {
+                    TopHeadLineViewModel(
+                        topHeadLineRepository,
+                        networkHelper
+                    )
+                }
             )
         )[TopHeadLineViewModel::class.java]
     }
@@ -63,4 +73,7 @@ class FragmentModule(private val fragment: Fragment) {
 
     @Provides
     fun providesCountriesAdapter() = CountriesAdapter(ArrayList())
+
+    @Provides
+    fun providesNetworkHelper(): NetworkHelper = DefaultNetworkHelper(fragment.context)
 }

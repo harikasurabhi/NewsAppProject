@@ -2,11 +2,12 @@ package com.harikasurabhi.newsapp.ui.base
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.reflect.KClass
 
 @Singleton
-class ViewModelProviderFactory<T: ViewModel> (
+class ViewModelProviderFactory<T: ViewModel> @Inject constructor(
     private val kClass: KClass<T>,
     private val creator: () -> T
 ) : ViewModelProvider.NewInstanceFactory() {

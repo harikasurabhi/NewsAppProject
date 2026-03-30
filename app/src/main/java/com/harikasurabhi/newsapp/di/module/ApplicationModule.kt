@@ -1,9 +1,13 @@
 package com.harikasurabhi.newsapp.di.module
 
 import android.content.Context
+import androidx.room.Room
 import com.harikasurabhi.newsapp.NewsApplication
 import com.harikasurabhi.newsapp.data.api.HttpClient
 import com.harikasurabhi.newsapp.data.api.NetworkService
+import com.harikasurabhi.newsapp.data.local.AppDatabase
+import com.harikasurabhi.newsapp.data.local.AppDatabaseService
+import com.harikasurabhi.newsapp.data.local.DatabaseService
 import com.harikasurabhi.newsapp.di.ApplicationContext
 import com.harikasurabhi.newsapp.di.BaseUrl
 import dagger.Module
@@ -50,4 +54,18 @@ class ApplicationModule(private val newsApplication: NewsApplication) {
             .create(NetworkService::class.java)
     }
 
+    @Singleton
+    @Provides
+    fun providesDatabase(@ApplicationContext context: Context): AppDatabase {
+        return Room.databaseBuilder(
+            context, AppDatabase::class.java,
+            "news-database"
+        ).build()
+    }
+
+    @Provides
+    @Singleton
+    fun providesAppDataBaseService(appDatabase: AppDatabase): DatabaseService {
+        return AppDatabaseService(appDatabase)
+    }
 }

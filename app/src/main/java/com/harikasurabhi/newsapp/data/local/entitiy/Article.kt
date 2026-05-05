@@ -14,6 +14,6 @@ data class Article(
     @ColumnInfo(name = "url")
     val url: String? = "",
     @ColumnInfo(name = "urlToImage")
-    val imageUrl: String ?= "",
+    val imageUrl: String? = "",
 //    @Embedded val source: Source
 )

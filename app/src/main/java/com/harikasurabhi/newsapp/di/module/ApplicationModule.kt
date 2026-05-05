@@ -2,28 +2,26 @@ package com.harikasurabhi.newsapp.di.module
 
 import android.content.Context
 import androidx.room.Room
-import com.harikasurabhi.newsapp.NewsApplication
 import com.harikasurabhi.newsapp.data.api.HttpClient
 import com.harikasurabhi.newsapp.data.api.NetworkService
 import com.harikasurabhi.newsapp.data.local.AppDatabase
 import com.harikasurabhi.newsapp.data.local.AppDatabaseService
 import com.harikasurabhi.newsapp.data.local.DatabaseService
-import com.harikasurabhi.newsapp.di.ApplicationContext
 import com.harikasurabhi.newsapp.di.BaseUrl
+import com.harikasurabhi.newsapp.utils.DefaultNetworkHelper
+import com.harikasurabhi.newsapp.utils.NetworkHelper
 import dagger.Module
 import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import javax.inject.Singleton
 
 @Module
-class ApplicationModule(private val newsApplication: NewsApplication) {
-
-    @ApplicationContext
-    @Provides
-    fun providesContext(): Context {
-        return newsApplication
-    }
+@InstallIn(SingletonComponent::class)
+class ApplicationModule {
 
     @BaseUrl
     @Provides
@@ -54,18 +52,26 @@ class ApplicationModule(private val newsApplication: NewsApplication) {
             .create(NetworkService::class.java)
     }
 
-    @Singleton
     @Provides
-    fun providesDatabase(@ApplicationContext context: Context): AppDatabase {
-        return Room.databaseBuilder(
-            context, AppDatabase::class.java,
-            "news-database"
-        ).build()
+    fun providesNetworkHelper(@ApplicationContext context: Context): NetworkHelper {
+        return DefaultNetworkHelper(context)
     }
 
-    @Provides
     @Singleton
-    fun providesAppDataBaseService(appDatabase: AppDatabase): DatabaseService {
+    @Provides
+    fun providesAppDatabase(@ApplicationContext context: Context): AppDatabase {
+        return Room.databaseBuilder(
+            context.applicationContext,
+            AppDatabase::class.java,
+            "news_database"
+        )
+            .fallbackToDestructiveMigration(false)
+            .build()
+    }
+
+    @Singleton
+    @Provides
+    fun providesAppDatabaseService(appDatabase: AppDatabase): DatabaseService {
         return AppDatabaseService(appDatabase)
     }
 }

@@ -17,9 +17,9 @@ import javax.inject.Singleton
 
 @Singleton
 class TopHeadLineRepository @Inject constructor(
-    private val networkService: NetworkService, private val databaseService: DatabaseService
+    private val networkService: NetworkService,
+    private val databaseService: DatabaseService
 ) {
-
     fun getTopHeadLines(): Flow<List<Article>> {
         return flow {
             emit(networkService.getTopHeadLines(COUNTRY))

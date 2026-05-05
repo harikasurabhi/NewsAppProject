@@ -6,12 +6,15 @@ import com.harikasurabhi.newsapp.data.local.entitiy.Article
 import com.harikasurabhi.newsapp.data.repository.TopHeadLineRepository
 import com.harikasurabhi.newsapp.ui.base.UiState
 import com.harikasurabhi.newsapp.utils.NetworkHelper
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class TopHeadLineViewModel(
+@HiltViewModel
+class TopHeadLineViewModel @Inject constructor(
     private val topHeadLineRepository: TopHeadLineRepository,
     networkHelper: NetworkHelper
 ) : ViewModel() {

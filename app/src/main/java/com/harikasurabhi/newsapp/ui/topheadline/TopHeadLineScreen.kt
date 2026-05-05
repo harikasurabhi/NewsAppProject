@@ -1,5 +1,8 @@
 package com.harikasurabhi.newsapp.ui.topheadline
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -14,21 +17,25 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.harikasurabhi.newsapp.data.local.entitiy.Article
+import com.harikasurabhi.newsapp.ui.base.ShowError
 import com.harikasurabhi.newsapp.ui.base.ShowLoading
 import com.harikasurabhi.newsapp.ui.base.UiState
-import com.harikasurabhi.newsapp.ui.base.showError
 
 @Composable
 fun TopHeadLineRoute(
-    topHeadLineViewModel: TopHeadLineViewModel = hiltViewModel()
+    topHeadLineViewModel: TopHeadLineViewModel = hiltViewModel(),
+    onNewsClick: (url: String?) -> Unit
 ) {
     val uiState by topHeadLineViewModel.uiState.collectAsStateWithLifecycle()
 
-    TopHeadLineScreen(uiState)
+    TopHeadLineScreen(uiState, onNewsClick)
 }
 
 @Composable
-fun TopHeadLineScreen(uiState: UiState<List<Article>>) {
+fun TopHeadLineScreen(
+    uiState: UiState<List<Article>>,
+    onNewsClick: (url: String?) -> Unit
+) {
 
     when (uiState) {
         is UiState.Loading -> {
@@ -36,31 +43,43 @@ fun TopHeadLineScreen(uiState: UiState<List<Article>>) {
         }
 
         is UiState.Error -> {
-            showError(uiState.message)
+            ShowError(uiState.message)
         }
 
         is UiState.Success -> {
-            ArticleList(uiState.data)
+            ArticleList(uiState.data, onNewsClick)
         }
     }
 }
 
 @Composable
-fun ArticleList(articles: List<Article>) {
-    LazyColumn(modifier = Modifier.padding(20.dp)) {
+fun ArticleList(articles: List<Article>, onNewsClick: (url: String?) -> Unit) {
+    LazyColumn(
+        modifier =
+            Modifier
+                .padding(20.dp)
+    ) {
         items(
-            articles, key = { article -> article.imageUrl ?: "" }
-        ) {
-            Article(it)
+            articles, key = { article -> article.imageUrl ?: "" }) {
+            Article(it, onNewsClick)
         }
     }
 }
 
 @Composable
-fun Article(article: Article) {
-    BannerImage(article.imageUrl)
-    Title(article.title)
-    Description(article.description)
+fun Article(article: Article, onNewsClick: (url: String?) -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .fillMaxHeight()
+            .clickable {
+                onNewsClick(article.imageUrl)
+            }
+    ) {
+        BannerImage(article.imageUrl)
+        Title(article.title)
+        Description(article.description)
+    }
 }
 
 @Composable

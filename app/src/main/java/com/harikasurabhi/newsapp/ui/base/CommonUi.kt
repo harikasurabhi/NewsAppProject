@@ -30,7 +30,7 @@ fun ShowLoading() {
 }
 
 @Composable
-fun showError(error: String) {
+fun ShowError(error: String) {
 
     Box(
         modifier = Modifier

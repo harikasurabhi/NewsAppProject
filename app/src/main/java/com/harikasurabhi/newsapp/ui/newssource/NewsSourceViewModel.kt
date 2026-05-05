@@ -5,12 +5,14 @@ import androidx.lifecycle.viewModelScope
 import com.harikasurabhi.newsapp.data.model.Source
 import com.harikasurabhi.newsapp.data.repository.NewsSourceRepository
 import com.harikasurabhi.newsapp.ui.base.UiState
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@HiltViewModel
 class NewsSourceViewModel @Inject constructor(private val newsSourceRepository: NewsSourceRepository) :
     ViewModel() {
 
@@ -23,11 +25,9 @@ class NewsSourceViewModel @Inject constructor(private val newsSourceRepository: 
 
     private fun fetchNewsSource() {
         viewModelScope.launch {
-            newsSourceRepository.getNewsSource()
-                .catch {
+            newsSourceRepository.getNewsSource().catch {
                     _uiState.value = UiState.Error(it.toString())
-                }
-                .collect {
+                }.collect {
                     _uiState.value = UiState.Success(it)
                 }
         }

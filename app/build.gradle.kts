@@ -93,7 +93,7 @@ dependencies {
     implementation(libs.paging.compose)
 
     // Others
-    implementation(libs.javapoet)                    // ← Fixed
+    implementation(libs.javapoet)
     implementation("androidx.fragment:fragment-ktx:1.8.5")
 
     // Test

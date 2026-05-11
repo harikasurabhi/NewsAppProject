@@ -1,5 +1,6 @@
 package com.harikasurabhi.newsapp.ui.base
 
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.NavHost
@@ -10,6 +11,7 @@ import com.harikasurabhi.newsapp.ui.image.ImageRoute
 import com.harikasurabhi.newsapp.ui.mainmenu.MainMenuRoute
 import com.harikasurabhi.newsapp.ui.newssource.NewsSourceRoute
 import com.harikasurabhi.newsapp.ui.next.NextRoute
+import com.harikasurabhi.newsapp.ui.search.SearchRoute
 import com.harikasurabhi.newsapp.ui.topheadline.TopHeadLineRoute
 
 sealed class Route(val name: String) {
@@ -20,6 +22,7 @@ sealed class Route(val name: String) {
     object NewsSource : Route("source")
 
     object Countries : Route("countries")
+    object Search : Route("search")
     object Image : Route("imageScreen/{imageUrl}") {
         fun createRoute(url: String) = "imageScreen/$url"
     }
@@ -37,22 +40,21 @@ fun NewsNavHost() {
         navController = navController, startDestination = Route.MainMenu.name
     ) {
         composable(route = Route.MainMenu.name) {
-            MainMenuRoute(
-                topHeadLineClick = {
-                    navController.navigate(Route.TopHeadLine.name)
-                },
-                sourceButtonClick = {
-                    navController.navigate(Route.NewsSource.name)
-                },
-                countriesButtonClick = {
-                    navController.navigate(Route.Countries.name)
-                })
+            MainMenuRoute(topHeadLineClick = {
+                navController.navigate(Route.TopHeadLine.name)
+            }, sourceButtonClick = {
+                navController.navigate(Route.NewsSource.name)
+            }, countriesButtonClick = {
+                navController.navigate(Route.Countries.name)
+            }, searchButtonClick = {
+                navController.navigate(Route.Search.name)
+            })
         }
 
         composable(route = Route.TopHeadLine.name) {
             TopHeadLineRoute(onNewsClick = {
-                navController.navigate(Route.Next.name)
-                // navController.navigate(Route.ImageRoute.createRoute(Uri.encode(it) ?: ""))
+                // navController.navigate(Route.Next.name)
+                navController.navigate(Route.Image.createRoute(Uri.encode(it) ?: ""))
             })
         }
 
@@ -69,8 +71,12 @@ fun NewsNavHost() {
             NextRoute()
         }
 
-        composable(route= Route.NewsSource.name){
+        composable(route = Route.NewsSource.name) {
             NewsSourceRoute()
+        }
+
+        composable(route = Route.Search.name) {
+            SearchRoute()
         }
     }
 }

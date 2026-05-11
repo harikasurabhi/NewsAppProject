@@ -13,7 +13,8 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun MainMenuRoute(
-    topHeadLineClick: () -> Unit, sourceButtonClick: () -> Unit, countriesButtonClick: () -> Unit
+    topHeadLineClick: () -> Unit, sourceButtonClick: () -> Unit, countriesButtonClick: () -> Unit,
+    searchButtonClick: () -> Unit
 ) {
     Box(
         modifier = Modifier
@@ -21,18 +22,23 @@ fun MainMenuRoute(
             .fillMaxHeight()
             .padding(30.dp)
     ) {
-        MainMenuScreen(topHeadLineClick, sourceButtonClick, countriesButtonClick)
+        MainMenuScreen(
+            topHeadLineClick, sourceButtonClick, countriesButtonClick,
+            searchButtonClick
+        )
     }
 }
 
 @Composable
 fun MainMenuScreen(
-    topHeadLineClick: () -> Unit, sourceButtonClick: () -> Unit, countriesButtonClick: () -> Unit
+    topHeadLineClick: () -> Unit, sourceButtonClick: () -> Unit, countriesButtonClick: () -> Unit,
+    searchButtonClick: () -> Unit
 ) {
     Column {
         TopHeadLineButton(topHeadLineClick)
         SourceButton(sourceButtonClick)
         CountriesButton(countriesButtonClick)
+        SearchButton(searchButtonClick)
     }
 }
 
@@ -54,5 +60,14 @@ fun SourceButton(sourceButtonClick: () -> Unit) {
 fun CountriesButton(countriesButtonClick: () -> Unit) {
     Button(onClick = { countriesButtonClick() }, modifier = Modifier.fillMaxWidth()) {
         Text("Countries")
+    }
+}
+
+@Composable
+fun SearchButton(searchButtonClick: () -> Unit) {
+    Button(
+        onClick = { searchButtonClick() }, modifier = Modifier.fillMaxWidth()
+    ) {
+        Text("Search")
     }
 }

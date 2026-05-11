@@ -17,21 +17,43 @@ import javax.inject.Singleton
 
 @Singleton
 class TopHeadLineRepository @Inject constructor(
-    private val networkService: NetworkService,
-    private val databaseService: DatabaseService
+    private val networkService: NetworkService, private val databaseService: DatabaseService
 ) {
+
+    fun getTopHeadLinesFromNetwork(page: Int): Flow<List<ApiArticles>> {
+        return flow {
+            emit(networkService.getTopHeadLinesFromNetwork(COUNTRY, page, 10).articles)
+        }.flowOn(Dispatchers.IO)
+    }
+
+//    fun getTopHeadLines(): Flow<List<Article>> {
+//        return flow {
+//            emit(networkService.getTopHeadLines(COUNTRY))
+//        }.map { topHeadLinesResponse ->
+//            topHeadLinesResponse.articles.map { apiArticles ->
+//                apiArticles.toEntityArticle()
+//            }
+//        }.flatMapConcat {
+//            flow { emit(databaseService.deleteAllAndInsertArticles(it)) }
+//        }.flatMapConcat {
+//            databaseService.getArticles()
+//        }.flowOn(Dispatchers.IO)
+//    }
+
     fun getTopHeadLines(): Flow<List<Article>> {
         return flow {
-            emit(networkService.getTopHeadLines(COUNTRY))
-        }.map { topHeadLinesResponse ->
-            topHeadLinesResponse.articles.map { apiArticles ->
-                apiArticles.toEntityArticle()
+            emit(networkService.getTopHeadLines("us").articles)
+        }.map { it ->
+            it.map {
+                it.toEntityArticle()
             }
         }.flatMapConcat {
             flow { emit(databaseService.deleteAllAndInsertArticles(it)) }
         }.flatMapConcat {
             databaseService.getArticles()
-        }.flowOn(Dispatchers.IO)
+        }.flowOn(
+            Dispatchers.IO
+        )
     }
 
     fun getTopHeadLinesArticleFromDB(): Flow<List<Article>> {

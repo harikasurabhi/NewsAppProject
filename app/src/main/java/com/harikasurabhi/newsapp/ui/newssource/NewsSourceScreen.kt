@@ -17,8 +17,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.textview.MaterialTextView
 import com.harikasurabhi.newsapp.data.model.Source
 import com.harikasurabhi.newsapp.ui.base.ShowError
 import com.harikasurabhi.newsapp.ui.base.ShowLoading
@@ -35,6 +33,7 @@ fun NewsSourceRoute(
 
 @Composable
 fun NewsSourceScreen(uiState: UiState<List<Source>>) {
+
     when (uiState) {
         is UiState.Loading -> ShowLoading()
         is UiState.Error -> ShowError(uiState.message)
